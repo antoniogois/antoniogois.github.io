@@ -124,6 +124,57 @@
     span.highlight {
       background-color: #ffffd0;
     }
+    /* Fixed top bar */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding-top: 56px;
+    }
+    #topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: #fafafa;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      z-index: 1000;
+    }
+    #topbar .inner {
+      max-width: 950px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #topbar .brand {
+      font-size: 20px;
+      font-weight: 400;
+      color: #222;
+    }
+    #topbar .links a {
+      margin-left: 20px;
+      color: #4d4b59;
+    }
+    #topbar .links a:hover {
+      color: #f09228;
+    }
+    #topbar .links a.active {
+      color: #1772d0;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      #topbar .brand { font-size: 16px; }
+      #topbar .links a { margin-left: 10px; font-size: 13px; }
+    }
+    #about, #publications, #service {
+      scroll-margin-top: 66px;
+    }
   </style>
 
   <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
@@ -138,7 +189,17 @@
 </head>
 
 <body>
-  <table style="width:100%;max-width:950px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+  <nav id="topbar">
+    <div class="inner">
+      <a class="brand" href="#about">António Góis</a>
+      <div class="links">
+        <a href="#about" data-section="about">about me</a>
+        <a href="#publications" data-section="publications">publications</a>
+        <a href="#service" data-section="service">service and teaching</a>
+      </div>
+    </div>
+  </nav>
+  <table id="about" style="width:100%;max-width:950px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
     <tr style="padding:0px">
       <td style="padding:0px">
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
@@ -341,7 +402,7 @@
 
 
         <hr>
-        <h2>Service and Teaching Assistantship</h2>
+        <h2 id="service">Service and Teaching Assistantship</h2>
         <ul>
           <li>
               <p>Teaching assistant for <a href="https://www.iro.umontreal.ca/~slacoste/teaching/ift6269/A23/"> Probabilistic Graphical Models </a> (Fall 23)
@@ -383,6 +444,27 @@
       </td>
     </tr>
   </table>
+  <script type="text/javascript">
+    // Highlight the top-bar link of the section currently in view
+    (function () {
+      var ids = ['about', 'publications', 'service'];
+      function update() {
+        var current = ids[0];
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        for (var i = 0; i < ids.length; i++) {
+          if (document.getElementById(ids[i]).getBoundingClientRect().top <= 80) current = ids[i];
+        }
+        if (atBottom) current = ids[ids.length - 1];
+        var links = document.querySelectorAll('#topbar .links a');
+        for (var j = 0; j < links.length; j++) {
+          links[j].classList.toggle('active', links[j].getAttribute('data-section') === current);
+        }
+      }
+      window.addEventListener('scroll', update);
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
 
 </html>
