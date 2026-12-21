@@ -168,11 +168,15 @@
       color: #1772d0;
       font-weight: 700;
     }
-    @media (max-width: 600px) {
-      #topbar .brand { font-size: 16px; }
-      #topbar .links a { margin-left: 10px; font-size: 13px; }
+    #topbar .links {
+      white-space: nowrap;
     }
-    #about, #publications, #service {
+    @media (max-width: 700px) {
+      #topbar .brand { display: none; }
+      #topbar .links { overflow-x: auto; margin: 0 auto; }
+      #topbar .links a { margin: 0 8px; font-size: 14px; }
+    }
+    #about, #publications, #service, #music {
       scroll-margin-top: 66px;
     }
   </style>
@@ -196,6 +200,7 @@
         <a href="#about" data-section="about">about me</a>
         <a href="#publications" data-section="publications">publications</a>
         <a href="#service" data-section="service">service and teaching</a>
+        <a href="#music" data-section="music">music performance</a>
       </div>
     </div>
   </nav>
@@ -251,7 +256,11 @@
               Before that, I completed my MSc in Computer Engineering in Lisbon at <a href="https://tecnico.ulisboa.pt/en">Instituto Superior Técnico</a>, studying <b>evolution of cooperation</b> under the supervision of <a href="http://web.ist.utl.pt/franciscocsantos">Francisco Santos</a> and <a href="https://fp-santos.github.io">Fernando Santos</a>. During this period I used evolutionary game theory to study how reward and punishment impact cooperation in a collective risk dilemma. (<a href="https://www.nature.com/articles/s41598-019-52524-8">Góis et al., Scientific Reports 2019</a>)
               </p>
               <p>
-              In a previous life I completed a bachelor on Business Management, and wore a suit and tie at <a href="https://www.mckinsey.com">McKinsey &amp; Co</a> for a summer. I have also studied jazz guitar for eight years, including two as a full-time student.
+              In a previous life I completed a bachelor on Business Management, and wore a suit and tie at <a
+              href="https://www.mckinsey.com">McKinsey &amp; Co</a> for a summer. I have also studied jazz guitar for
+              eight years, including two as a full-time student. More recently I resumed my musical career in parallel
+              with research. This included live solo performances for over 100 people, and studying singing for three years,
+              including Brazilian music and jazz improvisation (<a href="#music">details below</a>).
               </p>
               <p style="text-align:center">
                 Email: firstname.lastname@gmail.com &nbsp/&nbsp
@@ -432,11 +441,22 @@
 
 
         <hr>
+        <h2 id="music">Music Performance</h2>
+        <ul>
+          <li>
+            <p><a href="https://www.instagram.com/antoniogois.music/" aria-label="Instagram profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="#000" stroke="none"/></svg>profile</a></p>
+          </li>
+          <li>
+            <p><a href="music.html">Full videos from past shows</a></p>
+          </li>
+        </ul>
+
+
+        <hr>
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
             <td style="padding:20px;width:100%;vertical-align:middle">
               <div style="float: left">Last update: December 2026</div>
-              <div style="float: right">Credit for the template to <a href="https://jonbarron.info/">Jon Barron</a>.</div>
             </td>
           </tr>
         </tbody></table>
@@ -447,19 +467,30 @@
   <script type="text/javascript">
     // Highlight the top-bar link of the section currently in view
     (function () {
-      var ids = ['about', 'publications', 'service'];
+      var ids = ['about', 'publications', 'service', 'music'];
       function update() {
         var current = ids[0];
         var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
         for (var i = 0; i < ids.length; i++) {
           if (document.getElementById(ids[i]).getBoundingClientRect().top <= 80) current = ids[i];
         }
-        if (atBottom) current = ids[ids.length - 1];
+        if (atBottom) current = pinned || ids[ids.length - 1];
         var links = document.querySelectorAll('#topbar .links a');
         for (var j = 0; j < links.length; j++) {
           links[j].classList.toggle('active', links[j].getAttribute('data-section') === current);
         }
       }
+      // A clicked link stays highlighted at the page bottom, until the user scrolls manually
+      var pinned = null;
+      var navLinks = document.querySelectorAll('#topbar a[href^="#"]');
+      for (var k = 0; k < navLinks.length; k++) {
+        navLinks[k].addEventListener('click', function () {
+          pinned = this.getAttribute('href').slice(1);
+        });
+      }
+      ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { pinned = null; }, { passive: true });
+      });
       window.addEventListener('scroll', update);
       window.addEventListener('resize', update);
       update();
