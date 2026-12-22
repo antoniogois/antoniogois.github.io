@@ -232,12 +232,28 @@
     .row .photo {
       width: 400px;
       max-width: 45%;
-      margin-top: 16px; /* same as the Instagram card, so both start at the same height */
+      margin: 16px 0 0 0; /* same top margin as the Instagram card, so both start at the same height */
+    }
+
+    .row .photo img {
+      display: block;
+      width: 100%;
+    }
+
+    .row .photo figcaption {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #6b6a75;
+      text-align: right;
+    }
+
+    .row .photo figcaption a {
+      font-size: 13px;
     }
 
     @media (max-width: 600px) {
       .row { flex-direction: column; gap: 0; }
-      .row .photo { max-width: 100%; }
+      .row .photo { width: 100%; max-width: 400px; }
     }
     h2 {
       font-family: 'Lato', Verdana, Helvetica, sans-serif;
@@ -424,8 +440,8 @@
         </a>
         <p>
           In 2024 I resumed my musical activity in parallel with research. This included producing and performing my solo show for
-          over 100 people, and performing in places where academic research took me, such as Montréal, Rio de Janeiro,
-          Lisbon and Tübingen. I also take regular lessons and keep a daily practice in singing technique and jazz improvisation.
+          over 100 people in a single night, and performing in places where academic research took me, such as Montréal, Rio de Janeiro,
+          Lisbon and Tübingen. I also take lessons and keep a regular practice in singing technique and jazz improvisation.
           Currently I perform mostly Brazilian music, from the bossa nova period and later — João Gilberto, Tom Jobim, Chico Buarque, Edu Lobo, Djavan, etc.
         </p>
         <p>
@@ -437,7 +453,10 @@
           performance. In 2015 I completed the final year of the regular jazz program at Hot Clube de Portugal.
         </p>
       </div>
-      <img src="images/sonora_nov2026_rua_mario_fig.JPG" alt="Lit window of a venue at night, with people visible inside" class="photo">
+      <figure class="photo">
+        <img src="images/sonora_nov2026_rua_mario_fig.JPG" alt="Lit window of a venue at night, with people visible inside">
+        <figcaption>Photo: <a href="https://www.lx.it.pt/~mtf/">Mário Figueiredo</a></figcaption>
+      </figure>
     </div>
 
     <h2 id="singing">Singing (2024 — present)</h2>
